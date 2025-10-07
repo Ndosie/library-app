@@ -16,20 +16,24 @@
         <dialog>
             <div class="dia-header">
                 <h3>Add Book Form</h3>
+                <p>* Required</p>
             </div>
-            <form id="add-form">
+            <form id="add-form" novalidate>
                 <div class="dia-content">
                     <div>
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" />
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required minlength="3" maxlength="20"/>
+                        <span class="error" aria-live="polite"></span>
                     </div>
                     <div>
-                        <label for="author">Author</label>
-                        <input type="text" id="author" name="author">
+                        <label for="author">Author *</label>
+                        <input type="text" id="author" name="author" required minlength="3" maxlength="20">
+                        <span class="error" aria-live="polite"></span>
                     </div>
                     <div>
-                        <label for="pages">Pages</label>
-                        <input type="number" id="pages" name="pages">
+                        <label for="pages">Pages *</label>
+                        <input type="number" id="pages" name="pages" required min="5" max="1000">
+                        <span class="error" aria-live="polite"></span>
                     </div>
                     <div>
                         <label for="read">Read?</label>

@@ -4,6 +4,10 @@ const addBtn = document.querySelector('#add-button')
 const dialog = document.querySelector("dialog");
 const addForm = document.querySelector('#add-form')
 const cancelBtn = document.querySelector('#cancel-button')
+const bookName = document.querySelector('#name')
+const bookAuthor = document.querySelector('#author')
+const bookPages = document.querySelector('#pages')
+const spans = document.querySelectorAll('.error')
 
 class Book {
     constructor(name, author, pages, read=false) {
@@ -69,6 +73,24 @@ function resetDeleteButtons() {
     })
 }
 
+function showError() {
+    if (bookName.validity.tooShort || bookName.validity.tooLong) {
+        console.log('hi')
+        const spanError = document.querySelector("#name + span.error");
+        spanError.textContent = `Book name should be at least ${bookName.minLength} characters; you entered ${bookName.value.length} characters.`
+    }
+
+    if (bookAuthor.validity.tooShort || bookAuthor.validity.tooLong) {
+        const spanError = document.querySelector("#author + span.error");
+        spanError.textContent = `Book author should be at least ${bookAuthor.minLength} characters; you entered ${bookAuthor.value.length} characters.`
+    }
+
+    if (bookPages.validity.rangeUnderflow || bookPages.validity.rangeUnderflow) {
+        const spanError = document.querySelector("#pages + span.error");
+        spanError.textContent = `Book name should be at least ${bookPages.min} pages; you entered ${bookPages.value} pages.`
+    }
+}
+
 addBtn.addEventListener('click', () => {
     dialog.showModal();
 })
@@ -80,18 +102,21 @@ cancelBtn.addEventListener('click', (e) => {
 
 addForm.addEventListener('submit', (e) => {
     e.preventDefault()
+    if (!bookName.validity.valid || !bookAuthor.validity.valid || !bookPages.validity.valid) {
+        showError()
+        return
+    } else {
+        spans.forEach(span => span.textContent = "")
+    }
     const formData = new FormData(addForm)
     const name = formData.get("name")
     const author = formData.get("author")
     const pages = formData.get("pages")
     const read = formData.get("read") === "on" ? true : false
-    if (name === "" || author === "" || pages === "") {
-        alert("Please enter all the fields.")
-    } else {
-        addBookToLibrary(name, author, pages, read)
-        addForm.reset()
-        dialog.close()
-    }
+
+    addBookToLibrary(name, author, pages, read)
+    addForm.reset()
+    dialog.close()
     displayBooks()
 })
 
